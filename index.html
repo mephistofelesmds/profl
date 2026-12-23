@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Оценка профиля TG - меф</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+</head>
+<body>
+  <div class="container">
+    <h1>Оценка профиля</h1>
+    <p class="sub">Загрузи скриншот. !работает некорректно, не обижайтесь. нейросеть плохо обучена!</p>
+
+    <div class="panel">
+      <label class="btn">
+        Выбрать скриншот
+        <input type="file" id="upload" accept="image/*" hidden>
+      </label>
+    </div>
+
+    <div id="previewWrap" class="hidden">
+      <img id="preview" alt="preview">
+      <canvas id="canvas" class="hidden"></canvas>
+    </div>
+
+    <div id="loader" class="loader hidden">мгм.. жи я думаю, ок?...</div>
+
+    <div id="result" class="result hidden">
+      <div class="score-row">
+        <span id="score">0</span><span class="max">/10</span>
+      </div>
+      <div id="verdict" class="verdict"></div>
+      <div id="advice" class="advice"></div>
+      <details class="details">
+        <summary>Что я увидел</summary>
+        <pre id="debug"></pre>
+      </details>
+    </div>
+
+    <div id="trainStatus" class="status"></div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
